@@ -1,3 +1,33 @@
+enable_telemetry = false
+strict_config = true
+experimental_enable_model_catalog = true
+
+[[providers]]
+name = "oMLX"
+api_base = "http://host.docker.internal:11435/v1"
+api_key_env_var = "OMLX_API_KEY"
+api_style = "openai-responses"
+backend = "generic"
+reasoning_field_name = "reasoning_content"
+project_id = ""
+region = ""
+
+[[models]]
+provider = "oMLX"
+name = "Qwen4-35B-A3B-oQ4e-mtp"
+alias = "qwen-4-35B-omlx"
+display_name = "Qwen4 35B A3B oQ4e MTP (local oMLX)"
+temperature = 1.0
+top_p = 0.95
+max_output_tokens = 262144
+input_price = 0.0
+output_price = 0.0
+cached_input_price = 0.0
+thinking_levels = ["off", "low", "high", "xhigh"]
+supports_images = true
+max_context_length = 1048576
+auto_compact_threshold = 800000
+
 [[models]]
 provider = "mistral"
 alias = "Mistral Large 4"

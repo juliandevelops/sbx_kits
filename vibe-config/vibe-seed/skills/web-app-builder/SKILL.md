@@ -26,7 +26,6 @@ If the user just says "build something" without preferences, pick sensible dark-
 Follow these to avoid the generic AI-generated look. These are guidelines, not hard rules: the agent may deviate when justified, with the reason stated.
 
 - Do not present features as three equal-sized boxes, icons, or list items. Instead, prioritize one feature and make it larger, weave features into flowing prose, or use another structure; if no good alternative exists, ask the user for direction.
-- Avoid the classic AI phrasing pattern of "it's a, not b". Use one clear affirmative statement or one clear negation, but not that contrastive construction.
 - No glowing or gradient effects. Use them only when justified and subtle, never the typical glowing/glassmorphism AI look.
 - Do not render a single word in the header or body text in a different font.
 - No "Claude eyebrow": no small pill in the header corner stating something like "online" or a status label.
@@ -52,6 +51,21 @@ Follow these to avoid the generic AI-generated look. These are guidelines, not h
 - No periods at the end of titles and headlines (e.g. "Build faster.").
 - Build a clear visual hierarchy: no flat, hierarchy-less layouts where every element carries the same visual weight. Establish clear levels via size, spacing, and contrast.
 - No drop shadows on everything; shadows on every element read as AI-generated. Use them only where elevation is functionally needed.
+
+### AI Slop / AI Tics (prose patterns)
+
+These prose tics read as AI-generated in any copy, headings, labels, and comments. Avoid them by default; build one in only on explicit request.
+
+- Negation-first reveal: no "It is not X. It is Y." and no "it's a, not b". Use one clear affirmative statement or one clear negation, not the contrastive flip.
+- Significance designation: no "It is the leg that answers the actual question." Do not single out one element as the meaningful one by authorial fiat.
+- Abstraction agency: no "The median hides it. The table shows it." Do not make abstractions (tables, charts, numbers) act as sentence subjects.
+- Deferred noun: no "Five of those six rows are one cluster. The sixth is not." No sentence built on a withheld referent.
+- Coy or thesis-shaped headers: no "What 'exhausted' means" or "The one gap that does clear the bar". Headings name their content, no teaser headers.
+- Aphoristic closer: no "It is the kind of number that looks like evidence and is not." No quotable summary line to close a section.
+- Straw-man knockdown: no "'It thinks twice as long' is the obvious reading, and it is wrong." Do not state the obvious reading only to knock it down.
+- Fragment cadence: no "Six legs. One GPU, one server build, one sampler, one question set." No stacked short fragments for rhythm.
+- Dressed metaphor: no "information loss wearing the costume of a style fix". No abstractions in costume or disguise metaphors.
+- Label-first framing: no "The left column of this table." as an opener. Do not start by pointing at a UI element instead of saying the thing.
 
 All of the above are defaults, not absolute bans: any of these may be used when the user explicitly requests it or when a specific design strongly justifies it, with the reason stated.
 
