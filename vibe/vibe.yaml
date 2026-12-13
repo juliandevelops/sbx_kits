@@ -68,9 +68,10 @@ args:
     description: Mistral Vibe release to install
     buildArg: VIBE_VERSION
 
-provides: ["vibe@${{ kit.args.version }}"]
+provides:
+  - "vibe@${{ kit.args.version }}"
+  - "coreutils"
 providesFrom:
-  coreutils: /usr/bin/ls
   grep: /usr/bin/grep
   awk: /usr/bin/mawk
   git: /usr/bin/git
