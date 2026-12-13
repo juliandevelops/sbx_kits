@@ -69,6 +69,9 @@ args:
     buildArg: VIBE_VERSION
 
 provides: ["vibe@${{ kit.args.version }}"]
+providesCommands: true
+providesFrom:
+  coreutils: /usr/bin/ls
 
 capabilities:
   # v2 `kind: sandbox`: the host launches the agent rather than running the
