@@ -69,9 +69,14 @@ args:
     buildArg: VIBE_VERSION
 
 provides: ["vibe@${{ kit.args.version }}"]
-providesCommands: true
 providesFrom:
   coreutils: /usr/bin/ls
+  grep: /usr/bin/grep
+  awk: /usr/bin/mawk
+  git: /usr/bin/git
+  ssh: /usr/bin/ssh
+  ssh-add: /usr/bin/ssh-add
+  ssh-keygen: /usr/bin/ssh-keygen
 
 capabilities:
   # v2 `kind: sandbox`: the host launches the agent rather than running the
