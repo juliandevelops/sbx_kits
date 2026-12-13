@@ -180,3 +180,5 @@ capabilities:
     config:
       filename: AGENTS.md
       contentFile: ./vibe-context.md
+
+dockerfile: vibe.dockerfile

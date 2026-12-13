@@ -9,6 +9,7 @@ kind: mixin
 requires: ["vibe"]
 provides: ["vibe-config@0.1.0"]
 version: "0.1.0"
+dockerfile: vibe-config.dockerfile
 
 capabilities:
   - type: com.docker.sandbox/lifecycle@1
