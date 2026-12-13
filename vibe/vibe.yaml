@@ -109,6 +109,8 @@ capabilities:
           # Feature-flag / experiments service. Only reached when telemetry is
           # enabled, which this kit disables in the recipe.
           - experiments.mistral.services
+          # for oMLX routing 
+          - host.docker.internal
 
   # MIGRATION NOTE: `optional: true` preserves v2 behavior. v2 credentials
   # default to not-required and v3's default inverts; Vibe starts and prompts
@@ -131,6 +133,15 @@ capabilities:
           - {domain: api.mistral.ai, header: Authorization, format: "Bearer %s"}
           - {domain: chat.mistral.ai, header: Authorization, format: "Bearer %s"}
           - {domain: console.mistral.ai, header: Authorization, format: "Bearer %s"}
+
+  - type: com.docker.sandbox/credential@1
+  optional: true
+  description: API key for the local oMLX server on the host
+  config:
+    service: omlx
+    phase: runtime
+    apiKey:
+      name: OMLX_API_KEY
 
   # Keeps config.toml, sessions, logs, custom agents and .env across
   # re-creations of a sandbox with the same name.
