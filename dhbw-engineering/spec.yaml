@@ -10,7 +10,7 @@ kind: mixin
 version: "0.1.0"
 
 # Names the effect for other kits to order against (e.g. a clone mixin).
-provides: ["dhbw_engineering"]
+provides: ["dhbw-engineering"]
 
 # Stated assumptions rather than quietly inherited from the base:
 #   deb/openssh-client  ssh-keyscan for Codeberg host keys, SSH transport.
