@@ -1,0 +1,60 @@
+# syntax=docker/sandbox-kit:3
+schemaVersion: "3"
+displayName: DHBW Engineering Forge
+description: Adds key and authentication for DHBW Engineering Git
+licenses: [Apache-2.0]
+
+kind: mixin
+
+# Bump when these declarations change.
+version: "0.1.0"
+
+# Names the effect for other kits to order against (e.g. a clone mixin).
+provides: ["dhbw_engineering"]
+
+# Stated assumptions rather than quietly inherited from the base:
+#   deb/openssh-client  ssh-keyscan for Codeberg host keys, SSH transport.
+#   deb/jq              the hook pipes api.github.com/meta through jq.
+requires: ["deb/openssh-client"]
+
+capabilities:
+  # One socket, both forges. Entries for the same phase merge across the kit
+  # set with the union of their lists; git-ssh-sign's sign:[git] collapses
+  # into this entry. unrestricted stays false: only what the lists name.
+  - type: com.docker.sandbox/ssh-agent@1
+    config:
+      phase: runtime
+      unrestricted: false
+      authenticate: [git@git.dhbw-engineering.de]
+      sign: [git]
+
+  # Install phase: the hosts the hooks reach. Runtime: both forges for
+  # clone, fetch, push. api.github.com stays runtime-free here unless gh
+  # key cross-checks are wanted later (git-ssh-sign declares it itself).
+  - type: com.docker.sandbox/network-policy@1
+    config:
+      install:
+        allow:
+          - git.dhbw-engineering.de
+      runtime:
+        allow:
+          - git.dhbw-engineering.de
+
+  - type: com.docker.sandbox/lifecycle@1
+    config:
+      install:
+        - command: |
+            set -e
+            mkdir -p /home/agent/.ssh
+            chmod 700 /home/agent/.ssh
+            # DHBW-Engineering: keyscan is TOFU; Scan for keys; Verify once after the first build.
+            ssh-keyscan -t ed25519,ecdsa-sha2-nistp256 git.dhbw-engineering.de \
+              >> /home/agent/.ssh/known_hosts 2>/dev/null
+            chmod 644 /home/agent/.ssh/known_hosts
+            chown -R agent:agent /home/agent/.ssh
+          user: "0"
+          description: Pin DHBW Engineering Git SSH Keys
+
+  - type: com.docker.sandbox/agent-context@1
+    config:
+      contentFile: ./dhbw-forge-ssh-context.md
