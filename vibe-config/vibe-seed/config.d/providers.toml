@@ -1,0 +1,9 @@
+[[providers]]
+name = "oMLX"
+api_base = "http://host.docker.internal:11435/v1"
+api_key_env_var = "OMLX_API_KEY"
+api_style = "openai-responses"
+backend = "generic"
+reasoning_field_name = "reasoning_content"
+project_id = ""
+region = ""
