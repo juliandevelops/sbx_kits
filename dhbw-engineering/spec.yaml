@@ -44,15 +44,15 @@ capabilities:
     config:
       install:
         - command: |
-          set -e
-          mkdir -p /home/agent/.ssh
-          chmod 700 /home/agent/.ssh
-          cat >> /home/agent/.ssh/known_hosts <<'EOF'
-          git.dhbw-engineering.de ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIK49WCka9mWH1iXra3Mu0IuFX8uZZh+WOlBEky8Q7RqT
-          git.dhbw-engineering.de ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBJLZyeHAer7xQV/TKPCz9yXQllLOaK19ksKXRtbFAJUcLars1GmcI+uhNCz1qppc1uNAN/hWV9Tqrxpnx9WPjeg=
-          EOF
-          chmod 644 /home/agent/.ssh/known_hosts
-          chown -R agent:agent /home/agent/.ssh
+            set -e
+            mkdir -p /home/agent/.ssh
+            chmod 700 /home/agent/.ssh
+            cat >> /home/agent/.ssh/known_hosts <<'EOF'
+            git.dhbw-engineering.de ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIK49WCka9mWH1iXra3Mu0IuFX8uZZh+WOlBEky8Q7RqT
+            git.dhbw-engineering.de ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBJLZyeHAer7xQV/TKPCz9yXQllLOaK19ksKXRtbFAJUcLars1GmcI+uhNCz1qppc1uNAN/hWV9Tqrxpnx9WPjeg=
+            EOF
+            chmod 644 /home/agent/.ssh/known_hosts
+            chown -R agent:agent /home/agent/.ssh
           user: "0"
           description: Pin DHBW Engineering Git SSH Keys
 
