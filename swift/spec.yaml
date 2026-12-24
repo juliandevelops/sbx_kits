@@ -6,7 +6,8 @@ displayName: Swift
 description: >-
   Installs Swift for Linux via swiftly according to
   https://www.swift.org/install/linux/. Toolchain in /opt/swiftly,
-  command symlinks in /usr/local/bin.
+  command symlinks in /usr/local/bin. System dependencies are installed
+  into the composed base at sandbox creation.
 
 version: "${{ kit.args.version }}"
 
@@ -19,11 +20,35 @@ args:
 
 provides: ["swift@${{ kit.args.version }}"]
 
+# The install hook uses apt against the composed base.
+requires: ["deb/apt"]
+
 capabilities:
   - type: com.docker.sandbox/network-policy@1
     config:
       install:
-        # swiftly binary, toolchain downloads and release metadata
-        allow: [download.swift.org, www.swift.org]
+        # apt-get update refreshes every source configured by the base.
+        allow:
+          - deb.debian.org
+          - dhi.io
+          - archive.ubuntu.com
+          - security.ubuntu.com
+          - ports.ubuntu.com
+          - download.docker.com
+          - cli.github.com
+
+  - type: com.docker.sandbox/lifecycle@1
+    config:
+      install:
+        - command: |
+            set -eu
+            export DEBIAN_FRONTEND=noninteractive TZ=Etc/UTC
+            apt-get update
+            if [ -s /opt/swiftly/post-install.sh ]; then
+              . /opt/swiftly/post-install.sh
+            fi
+            rm -rf /var/lib/apt/lists/*
+          user: "0"
+          description: Install Swift system dependencies into the composed base
 
 dockerfile: swift.dockerfile

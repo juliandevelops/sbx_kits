@@ -10,7 +10,12 @@ ENV SWIFTLY_BIN_DIR=/opt/swiftly/bin
 ENV SWIFTLY_TOOLCHAINS_DIR=/opt/swiftly/toolchains
 
 USER root
-RUN curl -fsSL "https://download.swift.org/swiftly/linux/swiftly-$(uname -m).tar.gz" -o /tmp/swiftly.tar.gz \
+RUN export DEBIAN_FRONTEND=noninteractive TZ=Etc/UTC \
+ && apt-get update \
+ && apt-get install -y --no-install-recommends ca-certificates gpg tar tzdata
+
+RUN export DEBIAN_FRONTEND=noninteractive TZ=Etc/UTC \
+ && curl -fsSL "https://download.swift.org/swiftly/linux/swiftly-$(uname -m).tar.gz" -o /tmp/swiftly.tar.gz \
  && tar zxf /tmp/swiftly.tar.gz -C /tmp \
  && /tmp/swiftly init --assume-yes --skip-install \
  && export PATH="${SWIFTLY_BIN_DIR}:$PATH" \
@@ -18,9 +23,15 @@ RUN curl -fsSL "https://download.swift.org/swiftly/linux/swiftly-$(uname -m).tar
  && if [ -f /tmp/swift-post-install.sh ]; then . /tmp/swift-post-install.sh; fi \
  && swift --version
 
-# Stage only kit-owned paths; an overlay must not ship base-image directories.
+# Stage only kit-owned paths. Apt packages stay a create-time hook: an
+# overlay cannot carry their dpkg state and shared-library closure.
 RUN mkdir -p /out/opt /out/usr/local/bin \
  && cp -a /opt/swiftly /out/opt/swiftly \
+ && if [ -f /tmp/swift-post-install.sh ]; then \
+      cp /tmp/swift-post-install.sh /out/opt/swiftly/post-install.sh; \
+    else \
+      printf '#!/bin/sh\n' > /out/opt/swiftly/post-install.sh; \
+    fi \
  && for f in /opt/swiftly/bin/*; do ln -s "$f" "/out/usr/local/bin/$(basename "$f")"; done
 
 FROM scratch
