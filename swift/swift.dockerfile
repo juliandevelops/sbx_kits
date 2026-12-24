@@ -7,6 +7,7 @@ FROM ${BASE_IMAGE} AS build
 ARG SWIFT_VERSION=6.4
 ENV SWIFTLY_HOME_DIR=/opt/swiftly
 ENV SWIFTLY_BIN_DIR=/opt/swiftly/bin
+ENV SWIFTLY_TOOLCHAINS_DIR=/opt/swiftly/toolchains
 
 USER root
 RUN curl -fsSL "https://download.swift.org/swiftly/linux/swiftly-$(uname -m).tar.gz" -o /tmp/swiftly.tar.gz \
@@ -26,3 +27,4 @@ FROM scratch
 COPY --from=build /out /
 ENV SWIFTLY_HOME_DIR=/opt/swiftly
 ENV SWIFTLY_BIN_DIR=/opt/swiftly/bin
+ENV SWIFTLY_TOOLCHAINS_DIR=/opt/swiftly/toolchains

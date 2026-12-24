@@ -25,3 +25,5 @@ capabilities:
       install:
         # swiftly binary, toolchain downloads and release metadata
         allow: [download.swift.org, www.swift.org]
+
+dockerfile: swift.dockerfile
