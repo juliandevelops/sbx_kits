@@ -27,7 +27,7 @@ capabilities:
               if [ -f "$SEED/config.toml" ] && [ ! -f "$TARGET/config.toml" ]; then
                 cp "$SEED/config.toml" "$TARGET/config.toml"
               fi
-              for d in agents prompts skills; do
+              for d in agents config.d prompts skills; do
                 if [ -d "$SEED/$d" ]; then
                   rm -rf "$TARGET/$d"
                   mkdir -p "$TARGET/$d"
