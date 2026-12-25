@@ -1,4 +1,5 @@
 #syntax=docker/sandbox-kit:3
+dockerfile: rust.dockerfile
 schemaVersion: "3"
 displayName: Rust toolchain
 description: >-
