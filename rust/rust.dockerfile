@@ -50,7 +50,7 @@ RUN mkdir -p /out/usr/local/bin /out/etc/profile.d \
  && for b in /usr/local/cargo/bin/*; do \
       ln -s "$b" "/out/usr/local/bin/$(basename "$b")"; \
     done \
- && printf 'export RUSTUP_HOME=/usr/local/rustup\nexport CARGO_HOME=/usr/local/cargo\n' \
+ && printf 'export RUSTUP_HOME=/usr/local/rustup\nexport CARGO_HOME=/home/agent/.cargo\n' \
       > /out/etc/profile.d/rust.sh
 
 FROM scratch
